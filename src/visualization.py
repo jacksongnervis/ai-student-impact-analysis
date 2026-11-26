@@ -32,7 +32,7 @@ def gerar_graficos_distribuicao(
         for cat in ordem:
             valores.append(contagem[cat])
 
-        fig, ax = plt.subplots(figsize=(7, 7))
+        fig, ax = plt.subplots(figsize=(5, 5))          
         ax.pie(
             valores,
             labels=ordem,
@@ -40,8 +40,9 @@ def gerar_graficos_distribuicao(
             startangle=140,
             colors=cores,
             wedgeprops={"edgecolor": "white", "linewidth": 1.5},
+            textprops={"fontsize": 13},                 
         )
-        ax.set_title(titulo, fontsize=12, fontweight="bold")
+        ax.set_title(titulo, fontsize=15, fontweight="bold")   
         plt.tight_layout()
         plt.savefig(os.path.join(pasta_figuras, arq), dpi=300, bbox_inches="tight")
         plt.close(fig)
